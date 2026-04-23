@@ -1,0 +1,11 @@
+-- Demo PR for Asana / GitHub pilot
+select
+  claim_id,
+  policy_id,
+  claim_amount,
+  case
+    when claim_amount >= 10000 then 'High'
+    when claim_amount >= 5000 then 'Medium'
+    else 'Low'
+  end as severity_band
+from claims_source;
